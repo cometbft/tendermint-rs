@@ -24,6 +24,10 @@ exclude = [
     "tools/no-std-check"
 ]
 
+[workspace.dependencies]
+ed25519-consensus = { version = "2", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+
 [profile.release.package.tendermint-light-client-js]
 # Tell `rustc` to optimize for small code size.
 opt-level = "s"
