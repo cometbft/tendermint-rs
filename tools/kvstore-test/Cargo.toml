@@ -10,7 +10,7 @@ edition = "2021"
 
 [dev-dependencies]
 futures = "0.3"
-sha2 = "0.10"
+sha2 = "0.11"
 tendermint = { version = "0.41.0", path = "../../tendermint" }
 tendermint-light-client = { version = "0.41.0", path = "../../light-client", features = ["unstable"] }
 tendermint-rpc = { version = "0.41.0", path = "../../rpc", features = [ "http-client", "websocket-client" ] }
