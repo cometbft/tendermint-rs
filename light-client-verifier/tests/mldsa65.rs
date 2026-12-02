@@ -4,7 +4,9 @@
 
 use serde_json::Value;
 use tendermint::{block::signed_header::SignedHeader, validator};
-use tendermint_light_client_verifier::{types::UntrustedBlockState, ProdVerifier, Verdict};
+use tendermint_light_client_verifier::{
+    errors::VerificationErrorDetail, types::UntrustedBlockState, ProdVerifier, Verdict,
+};
 
 const FIXTURE: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -61,5 +63,10 @@ fn tampered_mldsa65_commit_signature_is_rejected() {
         }
     }
     assert!(tampered);
-    assert_ne!(verify(&signed_header, &validators), Verdict::Success);
+    match verify(&signed_header, &validators) {
+        Verdict::Invalid(VerificationErrorDetail::InvalidSignature(e)) => {
+            assert_eq!(e.validator.address, mldsa_address);
+        },
+        other => panic!("expected InvalidSignature for the ML-DSA-65 validator, got {other:?}"),
+    }
 }

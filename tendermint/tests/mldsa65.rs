@@ -131,6 +131,30 @@ fn validator_set_hash_matches_go() {
 }
 
 #[test]
+fn mldsa65_validator_with_mismatched_address_is_rejected() {
+    use tendermint::error::ErrorDetail;
+    use tendermint_proto::v0_38::types::Validator as RawValidator;
+
+    let set: validator::Set =
+        serde_json::from_value(fixture()["light_block"]["validator_set"].clone()).unwrap();
+    let info = set
+        .validators()
+        .iter()
+        .find(|v| matches!(v.pub_key, PublicKey::MlDsa65(_)))
+        .unwrap()
+        .clone();
+
+    let mut raw = RawValidator::from(info);
+    assert!(validator::Info::try_from(raw.clone()).is_ok());
+    raw.address[0] ^= 0x01;
+    let err = validator::Info::try_from(raw).unwrap_err();
+    assert!(
+        matches!(err.detail(), ErrorDetail::InvalidValidatorAddress(_)),
+        "{err}"
+    );
+}
+
+#[test]
 fn validator_info_from_rpc_json() {
     // The /validators RPC path deserializes `Info` through
     // `deserialize_public_key`, not through the protobuf `ValidatorSet`.
