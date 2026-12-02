@@ -218,7 +218,7 @@ tendermint_pb_modules! {
             if let Some(b) = sum.mldsa65_bytes() {
                 return super::MlDsa65::try_from(b).map(PublicKey::MlDsa65);
             }
-            Err(Error::invalid_key("not an ed25519 key".to_string()))
+            Err(Error::invalid_key("unsupported key type".to_string()))
         }
     }
 

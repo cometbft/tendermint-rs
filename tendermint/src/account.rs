@@ -138,7 +138,7 @@ tendermint_pb_modules! {
                 let digest = Sha256::digest(pk.as_bytes());
                 return Ok(Id(digest[..LENGTH].try_into().unwrap()))
             }
-            Err(Error::invalid_key("not an ed25519 key".to_string()))
+            Err(Error::invalid_key("unsupported key type".to_string()))
         }
     }
 }
